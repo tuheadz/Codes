@@ -1,0 +1,130 @@
+#First Game
+
+print("Hello, player!")
+
+import random
+
+matches = 0
+time = 0
+distance = 0
+fuel = 100
+car_speed = 0
+max_speed = 300
+
+game_over = False
+
+
+while not game_over:
+    
+    print("\n🏎️ CAR RACING GAME")
+
+    print("1. Accelerate")
+    print("2. Brake")
+    print("3. Continue")
+ 
+    choice = input("Choose your action: Press 1 to Accelerate, Press 2 to Brake, Press 3 to Continue ")
+
+        
+    if car_speed > max_speed:
+        car_speed = max_speed
+    
+    if choice == "1":
+        
+        fuel -= 20
+        distance += 20
+    
+        
+        if car_speed < max_speed:
+           car_speed += 60
+        
+
+        matches += 1
+        
+                
+    
+        obstacle = random.randint(1, 10)
+
+        if obstacle == 5:
+
+            print("WARNING! OBSTACLE AHEAD!")
+        
+        action = input("WARNING! OBSTACLE AHEAD! Avoid or Continue ").lower()
+        
+        if action == "avoid":
+            
+            print("OBSTACLE AVOIDED! ✅")
+
+           
+        else:
+            print ("💥 CRASH!")
+            game_over = True
+            
+    elif choice == "2":
+        
+        car_speed -= 10
+        time += 10
+        distance -= 5
+        car_speed = 0
+         
+ 
+    
+
+    elif choice == "3":
+       
+       
+       fuel -= 10
+       distance += 10
+       time += 5
+       if car_speed < max_speed:
+          car_speed += 20
+
+       
+       matches += 1
+      
+          
+       if matches >= 2:
+          action = input("WARNING! OBSTACLE AHEAD! Avoid or Continue ").lower()
+          
+          if action == "avoid":
+            
+            print("OBSTACLE AVOIDED! ✅")
+         
+            matches = 0
+           
+          elif action == "continue":
+            print ("💥 CRASH!")
+            game_over = True
+          
+          else:
+            print("invalid input... GAME OVER ❌")
+            game_over = True
+              
+       
+    else:
+        print("Invalid choice.. GAME OVER ❌")
+        game_over = True
+
+    if car_speed < 0:
+        car_speed = 0
+
+    if car_speed > 200:
+        car_speed = 200
+
+    if fuel <= 0:
+        fuel = 0
+        game_over = True
+        print("You ran out of fuel!")
+    
+
+    
+    print("Speed:", car_speed, "km/h")
+    print("Distance:", distance, "km")
+    print("Fuel:", fuel, "%")
+
+    if distance >= 100:
+        print("🏆 YOU WON THE RACE!")
+        game_over = True
+
+
+
+        
